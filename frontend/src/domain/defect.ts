@@ -36,9 +36,11 @@ export async function getDefectPhotos(defectId: number): Promise<EntryRow[]> {
   const defects = await listRows("defect")
   const defect = defects.find(r => Number(r.id) === defectId)
   if (!defect) return []
-  const defectCode = String(defect["登记编号"] ?? "")
+  const defectCode = String(defect["登记编号"] ?? "").trim()
+  if (!defectCode) return []
   const photos = await listRows("photo")
-  return photos.filter(p => String(p["编号照片"] ?? "").includes(defectCode))
+  // 精确对应登记编号：D1 与 D10 必须分别对应，不按包含关系撮合
+  return photos.filter(p => String(p["编号照片"] ?? "").trim() === defectCode)
 }
 
 // ── 跨模块：缺陷关联设备 ──

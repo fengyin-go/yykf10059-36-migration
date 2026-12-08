@@ -61,6 +61,10 @@
           <strong>PWA 桌面版</strong>
           <span>离线现场笔记与拍照</span>
         </a>
+        <a href="/evidence" class="quick-link-card">
+          <strong>证据归属迁移</strong>
+          <span>旧照片编号归属迁移与复核台账</span>
+        </a>
         <a href="/checkin" class="quick-link-card">
           <strong>快速签到</strong>
           <span>记录当前位置巡检签到</span>

@@ -13,6 +13,9 @@
           {{ item.label }}
         </RouterLink>
         <div class="nav-divider"></div>
+        <RouterLink to="/evidence" class="nav-item">
+          证据归属迁移
+        </RouterLink>
         <RouterLink to="/sync" class="nav-item nav-sync">
           <span class="sync-dot" :class="isOnline ? 'online' : 'offline'"></span>
           离线同步

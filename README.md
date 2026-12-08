@@ -63,6 +63,24 @@ npm run build
 | 告警推送 | `alert` | 告警推送 | 告警级别、告警内容、涉及设备 |
 | 巡检汇总 | `bundle` | 巡检汇总 | 汇总日期、覆盖区域、完成率 |
 
+## 证据归属迁移
+
+旧约定把缺陷归属直接写进照片编号字段；`/evidence` 页把它迁到独立的关系存储，规矩如下：
+
+- 旧编号**精确**对应缺陷登记编号，D1 与 D10 分别对应；旧字段确实无法确定时保留原编号待核，不抢先分给当前正在查看的缺陷。
+- 初始迁移分批推进游标，中断后可接着迁；同一迁移项、同一笔旧机改挂（按操作号）只留一次有效变更，离线旧机迟到回传随时应用，交接不依赖两部手机同时更新。
+- 复核凭据在打开签字流程时快照当时所见清单；已签复核在归属转换后仍能从原凭据取回当时所见照片，已签证据的原归属留在迁移记录里，供历史编号反查。
+- 已核实归属写入复核台账；手机复核从缺陷关联清单直接认领证据；接班待办跟着有效归属走，改挂生效后下一笔签收能领走的清单随之更新。
+
+领域逻辑在 `frontend/src/domain/evidence.ts`（纯函数、零依赖），持久化在
+`frontend/src/data/evidence-store.ts`（localStorage 键 `patrol-notes:evidence`），页面接口在
+`frontend/src/api/evidence-service.ts`。场景测试：
+
+```bash
+cd frontend
+npm run test:evidence
+```
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
